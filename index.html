@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCA Study Hub | AKTU</title>
+<style>
+:root{--blue:#1769aa;--navy:#102a43;--sky:#eaf5ff;--ink:#243447;--muted:#607387;--line:#dce6ef;--bg:#f6f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#103b66,#1976b9);color:#fff;padding:30px 20px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(25px,4vw,38px)}header p{margin:8px 0 0;color:#e2f2ff}
+.tag{border:1px solid #ffffff80;border-radius:30px;padding:7px 12px;font-size:13px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.navin{display:flex;gap:8px;overflow:auto;padding:10px 16px;max-width:1100px;margin:auto}
+nav a{color:var(--navy);text-decoration:none;white-space:nowrap;padding:8px 11px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--sky)}
+main{max-width:1100px;margin:22px auto;padding:0 16px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.hero h2{margin:0 0 8px;color:var(--navy)}.hero p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--sky);border-radius:12px;padding:13px;text-align:center}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+section{margin-top:26px}h2.section{font-size:22px;color:var(--navy);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}
+.card h3{margin:0 0 5px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.sem{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.pill{font-size:11px;background:var(--sky);color:var(--blue);padding:4px 8px;border-radius:20px}
+button{border:0;background:var(--blue);color:white;padding:9px 12px;border-radius:8px;cursor:pointer;margin-top:12px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+.subjects{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+.note{background:#fff9e9;border:1px solid #f0dfaa;padding:13px;border-radius:10px;color:#66511b;font-size:13px}
+.planner{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.result{margin-top:12px;padding:14px;background:var(--sky);border-radius:10px;display:none}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:13px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.planner{grid-template-columns:1fr}.stats{max-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><h1>BCA Study Hub</h1><p>One place to learn, practise and prepare for your BCA journey.</p></div><span class="tag">AKTU • BCA • 6 Semesters</span></div></header>
+<nav><div class="navin"><a href="#home">Home</a><a href="#semesters">Semesters</a><a href="#materials">Study Material</a><a href="#practice">Practice</a><a href="#planner">Study Planner</a><a href="#career">Career</a></div></nav>
+<main>
+<section id="home" class="hero"><div><h2>Welcome to your BCA learning space</h2><p>Find semester-wise learning resources, programming practice, revision tools and career guidance. This is the starter version; verified syllabus documents and study resources can be added semester by semester.</p></div><div class="stats"><div class="stat"><b>3</b><span>Years</span></div><div class="stat"><b>6</b><span>Semesters</span></div><div class="stat"><b>1</b><span>Study hub</span></div></div></section>
+<section id="semesters"><h2 class="section">Semester-wise study rooms</h2><div class="grid" id="semGrid"></div></section>
+<section id="materials"><h2 class="section">Study material library</h2><div class="grid">
+<div class="card"><h3>Notes</h3><p>Unit-wise notes, definitions, diagrams and exam-ready answers.</p></div>
+<div class="card"><h3>Syllabus</h3><p>Official subject list and unit-wise syllabus PDFs for each session.</p></div>
+<div class="card"><h3>Previous year papers</h3><p>Question papers, model papers and topic-wise revision sets.</p></div>
+<div class="card"><h3>Practical lab</h3><p>Lab programs, practical files, viva questions and outputs.</p></div>
+</div><p class="note">Content status: resource sections are placeholders until official AKTU documents and verified materials are added. Do not treat this starter page as the official syllabus.</p></section>
+<section id="practice"><h2 class="section">Programming & practice</h2><div class="grid">
+<div class="card"><h3>Programming hub</h3><p>Beginner-friendly practice in C and other languages included in the course.</p></div>
+<div class="card"><h3>MCQ practice</h3><p>Topic-wise questions for quick revision and self-checking.</p></div>
+<div class="card"><h3>Exam preparation</h3><p>Important topics, answer-writing practice and revision checklists.</p></div>
+</div></section>
+<section id="planner"><h2 class="section">Make a study plan</h2><div class="card"><p>Enter your available study time and choose your focus. The planner creates a simple daily split.</p><div class="planner"><label>Study hours per day<input id="hours" type="number" min="1" max="12" value="3"></label><label>Study focus<select id="focus"><option>Balanced study</option><option>Exam preparation</option><option>Programming practice</option><option>Backlog clearing</option></select></label></div><button onclick="makePlan()">Create my plan</button><div class="result" id="plan"></div></div></section>
+<section id="career"><h2 class="section">Career corner</h2><div class="grid">
+<div class="card"><h3>Career paths</h3><p>Explore software development, testing, data, networking and higher studies.</p></div>
+<div class="card"><h3>Projects & portfolio</h3><p>Build projects, document your work and learn how to present it.</p></div>
+<div class="card"><h3>Internship readiness</h3><p>Resume basics, GitHub, communication and interview preparation.</p></div>
+</div></section>
+</main><footer>BCA Study Hub • Independent student learning project • Not an official AKTU website</footer>
+<script>
+const semesters=[
+["Semester 1","Foundation subjects and introductory programming"],
+["Semester 2","Core concepts and next-stage programming"],
+["Semester 3","Intermediate BCA subjects and practical work"],
+["Semester 4","Core BCA learning and application"],
+["Semester 5","Advanced subjects, electives and projects"],
+["Semester 6","Final-year learning, projects and career preparation"]
+];
+document.getElementById('semGrid').innerHTML=semesters.map((s,i)=>`<article class="card"><div class="sem"><h3>${s[0]}</h3><span class="pill">Year ${Math.floor(i/2)+1}</span></div><p>${s[1]}</p><ul class="subjects"><li>Official subject list to be verified and added</li><li>Notes • MCQs • PYQs • Practicals</li></ul></article>`).join('');
+function makePlan(){let h=Math.max(1,Math.min(12,Number(document.getElementById('hours').value)||1));let f=document.getElementById('focus').value;let a=Math.round(h*0.4*10)/10,b=Math.round(h*0.35*10)/10,c=Math.round((h-a-b)*10)/10;document.getElementById('plan').style.display='block';document.getElementById('plan').innerHTML=`<b>Your ${h}-hour plan • ${f}</b><ul><li>${a} hours — Learn concepts</li><li>${b} hours — Practice questions / coding</li><li>${c} hours — Revision and self-test</li></ul>Adjust the split according to your classes and upcoming exams.`}
+</script>
+</body></html>
