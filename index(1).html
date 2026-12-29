@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCA Study Hub | AKTU</title>
+<style>
+:root{--blue:#1769aa;--navy:#102a43;--sky:#eaf5ff;--ink:#243447;--muted:#607387;--line:#dce6ef;--bg:#f6f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#103b66,#1976b9);color:white;padding:28px 16px}.wrap{max-width:1100px;margin:auto;padding:0 16px}
+h1{margin:0;font-size:clamp(26px,4vw,38px)}header p{margin:6px 0;color:#e2f2ff}
+nav{background:#fff;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:4;overflow:auto;white-space:nowrap;padding:10px max(16px,calc((100% - 1068px)/2))}
+nav a{display:inline-block;color:var(--navy);text-decoration:none;padding:8px 11px;border-radius:8px}nav a:hover{background:var(--sky)}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.hero,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--sky);border-radius:10px;padding:12px;text-align:center}.stat b{display:block;color:var(--blue);font-size:22px}
+section{margin-top:25px}h2{color:var(--navy);margin:0 0 12px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
+.semcard h3{margin:0;color:var(--navy)}.meta{font-size:12px;color:var(--blue);background:var(--sky);padding:4px 8px;border-radius:20px}
+.semhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.subject{padding:9px 0;border-bottom:1px solid #edf1f5}.subject:last-child{border:0}.code{font-size:12px;color:var(--blue);font-weight:bold}.kind{font-size:11px;color:var(--muted)}
+button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:9px 12px;cursor:pointer;margin-top:10px}
+.details{display:none;margin-top:12px}.details.open{display:block}.links a{color:var(--blue);display:inline-block;margin:5px 12px 0 0}
+.notice{background:#fff8e6;border:1px solid #f0dfaa;border-radius:10px;padding:12px;color:#69551d;font-size:13px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin:5px 0 12px}.result{display:none;background:var(--sky);padding:12px;border-radius:10px;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.stats{max-width:100%}}
+</style></head><body>
+<header><div class="wrap"><h1>BCA Study Hub</h1><p>AKTU BCA • Semester-wise learning • Notes • Practice • Career</p></div></header>
+<nav><a href="#home">Home</a><a href="#semesters">Semesters</a><a href="#resources">Resources</a><a href="#planner">Study Planner</a><a href="#career">Career</a></nav>
+<main>
+<section id="home" class="hero"><div><h2>Welcome to BCA Study Hub</h2><p class="muted">A student learning project to organize BCA subjects and study resources in one place. Select a semester to see its subject list and learning sections.</p><p class="notice">Syllabus basis: AKTU BCA NEP 2020 scheme, session 2025–26. Always confirm your applicable scheme and subject codes with your college/AKTU notices.</p></div>
+<div class="stats"><div class="stat"><b>3</b>Years</div><div class="stat"><b>6</b>Semesters</div><div class="stat"><b>2025–26</b>Scheme reference</div></div></section>
+<section id="semesters"><h2>Semester-wise subjects</h2><div class="grid" id="semesterGrid"></div></section>
+<section id="resources"><h2>Study resources</h2><div class="grid">
+<div class="card"><h3>Unit-wise Notes</h3><p class="muted">Simple explanations, definitions, diagrams and exam-ready answers.</p></div>
+<div class="card"><h3>MCQ Practice</h3><p class="muted">Topic-wise quizzes with answers and explanations.</p></div>
+<div class="card"><h3>Previous Year Papers</h3><p class="muted">Add verified question papers with exam year and subject code.</p></div>
+<div class="card"><h3>Practical Lab</h3><p class="muted">Programs, lab tasks, outputs and viva preparation.</p></div>
+<div class="card"><h3>Exam Preparation</h3><p class="muted">Revision checklists, important topics and answer-writing practice.</p></div>
+<div class="card"><h3>Programming Hub</h3><p class="muted">C, Data Structures, C++, Java and web development practice.</p></div>
+</div></section>
+<section id="planner"><h2>Study planner</h2><div class="card"><label>Available study hours per day<input id="hours" type="number" min="1" max="12" value="3"></label><label>Focus<select id="focus"><option>Balanced study</option><option>Exam preparation</option><option>Programming practice</option><option>Backlog clearing</option></select></label><button onclick="makePlan()">Create my plan</button><div class="result" id="plan"></div></div></section>
+<section id="career"><h2>Career corner</h2><div class="grid"><div class="card"><h3>Career paths</h3><p class="muted">Software development, testing, databases, networking and higher studies.</p></div><div class="card"><h3>Projects & GitHub</h3><p class="muted">Build projects, write READMEs and maintain a portfolio.</p></div><div class="card"><h3>Internship readiness</h3><p class="muted">Resume basics, communication and interview preparation.</p></div></div></section>
+</main><footer>Independent student learning project • Not an official AKTU website</footer>
+<script>
+const sems=[
+{n:"Semester 1",year:"Year 1",status:"AKTU 2025–26",subjects:[["BBC101","Fundamentals of Computer","Theory"],["BBC106","Information Systems","Theory"],["BBC103","Problem Solving Using C","Theory"],["BBC104","Communication Skills","Theory"],["BBC105","Environment and Ecology","Theory"],["BBC107 / BBC207","Elementary Mathematics Bridge Course","Non-credit; for students without Mathematics in 10+2"],["BBC151","Problem Solving Using C Lab","Lab"],["BBC152","Communication Skills Lab","Lab"]]},
+{n:"Semester 2",year:"Year 1",status:"AKTU 2025–26",subjects:[["BBC201","Digital Electronics","Theory"],["BBC202","Discrete Mathematics","Theory"],["BBC203","Data Structure","Theory"],["BBC204","Professional Communication","Theory"],["BBC205A","Mathematical Foundation","Theory"],["BBC107 / BBC207","Elementary Mathematics Bridge Course","Non-credit; applicable students"],["BBC251","Data Structure Lab","Lab"],["BBC252","Professional Communication Lab","Lab"],["BVA251","Sports and Yoga","Non-credit"]]},
+{n:"Semester 3",year:"Year 2",status:"AKTU 2025–26",subjects:[["BBC301","Object Oriented Programming in C++","Theory"],["BBC302","Web Technology","Theory"],["BBC303","Business Communication","Theory"],["BBC304","Computer Organization","Theory"],["BVE301","Universal Human Values and Professional Ethics","Theory"],["BBC351","Object Oriented Programming in C++ Lab","Lab"],["BBC352","Web Technology Lab","Lab"]]},
+{n:"Semester 4",year:"Year 2",status:"AKTU 2025–26",subjects:[["BBC401","Java Programming","Theory"],["BBC402","DBMS","Theory"],["BBC403","Operating Systems","Theory"],["BBC404","Technical Communication","Theory"],["BBC405","Indian Tradition, Culture and Society","Theory"],["BBC451","Java Programming Lab","Lab"],["BBC452","DBMS Lab","Lab"],["BVA451","Sports and Yoga","Non-credit"]]},
+{n:"Semester 5",year:"Year 3",status:"Needs official scheme verification",subjects:[]},
+{n:"Semester 6",year:"Year 3",status:"Needs official scheme verification",subjects:[]}
+];
+const grid=document.getElementById('semesterGrid');
+sems.forEach((s,i)=>{const card=document.createElement('article');card.className='card semcard';const items=s.subjects.length?s.subjects.map(x=>`<div class="subject"><div class="code">${x[0]} · ${x[2]}</div><div>${x[1]}</div></div>`).join(''):'<p class="notice">Subject list is not published here yet. Add it only after checking the applicable official AKTU scheme for your batch.</p>';card.innerHTML=`<div class="semhead"><h3>${s.n}</h3><span class="meta">${s.year}</span></div><p class="muted">${s.status}</p><button type="button" aria-expanded="false">View subjects</button><div class="details">${items}<p class="kind">Each subject page will contain: syllabus · notes · MCQs · PYQs · practicals (where applicable).</p></div>`;const b=card.querySelector('button'),d=card.querySelector('.details');b.onclick=()=>{d.classList.toggle('open');b.textContent=d.classList.contains('open')?'Hide subjects':'View subjects';b.setAttribute('aria-expanded',d.classList.contains('open'))};grid.appendChild(card)});
+function makePlan(){let h=Math.max(1,Math.min(12,Number(document.getElementById('hours').value)||1));let a=Math.round(h*.4*10)/10,b=Math.round(h*.35*10)/10,c=Math.round((h-a-b)*10)/10;let p=document.getElementById('plan');p.style.display='block';p.innerHTML=`<b>${h} hours · ${document.getElementById('focus').value}</b><ul><li>${a} hours — Learn concepts</li><li>${b} hours — Practice / coding</li><li>${c} hours — Revision and self-test</li></ul>`}
+</script></body></html>
